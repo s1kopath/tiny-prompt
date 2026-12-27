@@ -92,6 +92,13 @@ a {
   color: inherit;
 }
 
+button:not(:disabled),
+select,
+summary,
+[role='button'] {
+  cursor: pointer;
+}
+
 /* Catalog micro-labels */
 .mono-label {
   font-family: var(--font-mono);
