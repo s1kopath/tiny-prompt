@@ -1,3 +1,19 @@
+---
+title: Write a Weekly Project Update
+description: Turn rough team notes into a concise, client-friendly weekly progress update.
+category: project-management
+subcategory: reporting
+type: writing
+tools:
+  - general-ai-assistants
+tags:
+  - weekly-update
+  - client-communication
+  - project-reporting
+featured: true
+status: starter
+---
+
 # Write a Weekly Project Update
 
 > Turn rough team notes into a concise, client-friendly weekly progress update.

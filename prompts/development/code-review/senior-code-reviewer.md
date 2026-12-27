@@ -1,3 +1,20 @@
+---
+title: Senior Code Reviewer
+description: Review a code change for correctness, maintainability, security, and regressions.
+category: development
+subcategory: code-review
+type: coding-agent
+tools:
+  - repository-aware-coding-agents
+tags:
+  - code-review
+  - quality
+  - security
+  - maintainability
+featured: true
+status: starter
+---
+
 # Senior Code Reviewer
 
 > Review a code change for correctness, maintainability, security, and regressions.

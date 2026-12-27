@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PagefindSearch from '../components/PagefindSearch.astro';
+---
+
+<Layout title="Search" description="Search the tiny-prompt library with Pagefind.">
+  <section class="container py-14 md:py-20">
+    <p class="section-kicker text-[var(--color-accent)]">Search</p>
+    <h1 class="mt-4">Search prompts</h1>
+    <p class="mt-5 max-w-2xl text-lg text-[var(--color-ink-soft)]">Full-text search across titles, descriptions, categories, tags, tools, and prompt content.</p>
+    <PagefindSearch />
+  </section>
+</Layout>

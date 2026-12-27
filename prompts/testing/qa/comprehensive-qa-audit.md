@@ -1,3 +1,22 @@
+---
+title: Comprehensive Website QA Audit
+description: Evaluate a website systematically and produce actionable, reproducible QA findings.
+category: testing
+subcategory: qa
+type: qa
+tools:
+  - browser-enabled-agents
+  - repository-aware-agents
+tags:
+  - qa
+  - testing
+  - usability
+  - accessibility
+  - regression
+featured: true
+status: starter
+---
+
 # Comprehensive Website QA Audit
 
 > Evaluate a website systematically and produce actionable, reproducible QA findings.

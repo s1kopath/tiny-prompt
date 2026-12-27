@@ -1,0 +1,38 @@
+---
+import { withBase } from '../lib/config';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contributing">
+  <section class="container max-w-4xl py-14 md:py-20">
+    <p class="section-kicker text-[var(--color-accent)]">Contribution guide</p>
+    <h1 class="mt-4">Contribute to tiny-prompt</h1>
+    <div class="prose-prompt mt-8 max-w-none">
+      <p>tiny-prompt is a Markdown-first prompt library. The website is generated from the files in <code>prompts/</code>, so a contribution is usually one well-formed Markdown file.</p>
+      <h2>Before you start</h2>
+      <ul>
+        <li>Search the existing prompts to avoid duplicates.</li>
+        <li>Keep the prompt practical, reusable, and honest about limitations.</li>
+        <li>Never include credentials, private project details, or personal data.</li>
+      </ul>
+      <h2>Submit a prompt</h2>
+      <ol>
+        <li>Fork the repository.</li>
+        <li>Copy the appropriate template from <code>templates/</code>.</li>
+        <li>Create a Markdown file under the correct category and subcategory.</li>
+        <li>Complete the YAML frontmatter and prompt sections.</li>
+        <li>Run the local build and preview.</li>
+        <li>Open a pull request with a short explanation.</li>
+      </ol>
+      <h2>Update an existing prompt</h2>
+      <p>Edit the existing Markdown file directly. Preserve the original intent and only change content when the improvement is clear.</p>
+      <h2>Suggest a category</h2>
+      <p>Open an issue describing the category, example prompts, and why it does not fit an existing category.</p>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href={withBase('/docs/adding-prompts/')}>How to add a prompt</a></li>
+        <li><a href={withBase('/docs/prompt-format/')}>Prompt format reference</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

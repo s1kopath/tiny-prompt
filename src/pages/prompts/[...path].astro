@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PromptDetail from '../../components/PromptDetail.astro';
+import { getPrompts, sortPrompts } from '../../lib/prompts';
+import { categoryMeta } from '../../lib/config';
+
+export async function getStaticPaths() {
+  const prompts = sortPrompts(await getPrompts());
+  return prompts.map((prompt: import('../../lib/prompts').PromptEntry, index: number) => ({
+    params: { path: prompt.id },
+    props: {
+      prompt,
+      previous: prompts[index - 1],
+      next: prompts[index + 1],
+      all: prompts,
+      index,
+      total: prompts.length,
+    },
+  }));
+}
+
+const { prompt, previous, next, all, index, total } = Astro.props;
+const categoryName = categoryMeta[prompt.data.category]?.name ?? prompt.data.category;
+const related = all
+  .filter((item: import('../../lib/prompts').PromptEntry) => item.id !== prompt.id)
+  .map((item: import('../../lib/prompts').PromptEntry) => ({
+    item,
+    score: Number(item.data.category === prompt.data.category) * 3
+      + item.data.tags.filter((tag: string) => prompt.data.tags.includes(tag)).length * 2
+      + item.data.tools.filter((tool: string) => prompt.data.tools.includes(tool)).length,
+  }))
+  .sort((a: { item: import('../../lib/prompts').PromptEntry; score: number }, b: { item: import('../../lib/prompts').PromptEntry; score: number }) => b.score - a.score || a.item.data.title.localeCompare(b.item.data.title))
+  .slice(0, 4)
+  .map(({ item }: { item: import('../../lib/prompts').PromptEntry; score: number }) => item);
+const subcategory = prompt.id.split('/')[1] ?? '';
+---
+
+<Layout title={prompt.data.title} description={prompt.data.description}>
+  <article class="container py-12 md:py-16">
+    <Breadcrumbs prompt={{ title: prompt.data.title, description: prompt.data.description, category: prompt.data.category, categoryName, subcategory }} />
+    <div class="mt-8">
+      <PromptDetail prompt={prompt} previous={previous} next={next} related={related} index={index} total={total} />
+    </div>
+  </article>
+</Layout>

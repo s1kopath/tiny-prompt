@@ -1,0 +1,48 @@
+---
+import { withBase } from '../../lib/config';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<Layout title="How to add a prompt" description="Step-by-step guide for contributing a prompt to tiny-prompt.">
+  <section class="container max-w-4xl py-14 md:py-20">
+    <Breadcrumbs prompt={{ title: 'How to add a prompt', description: '', category: 'general', categoryName: 'Docs' }} />
+    <p class="section-kicker mt-8 text-[var(--color-accent)]">Contribution guide</p>
+    <h1 class="mt-4">How to add a prompt</h1>
+    <div class="prose-prompt mt-8 max-w-none">
+      <p>This guide assumes no Astro experience. You only need a Markdown file and a pull request.</p>
+      <h2>1. Choose a category</h2>
+      <p>Pick the folder under <code>prompts/</code> that best matches the task: development, design, product, project-management, testing, content, or general.</p>
+      <h2>2. Choose or create a subcategory</h2>
+      <p>Subcategories are nested folders. Use lowercase hyphenated names such as <code>code-review</code> or <code>feature-planning</code>. Create a new subcategory only when several prompts will share it.</p>
+      <h2>3. Name the file</h2>
+      <p>Use lowercase hyphens, for example <code>review-accessibility.md</code>. The filename becomes part of the prompt URL.</p>
+      <h2>4. Start from a template</h2>
+      <p>Copy <code>templates/prompt-template.md</code>, <code>templates/coding-agent-template.md</code>, or <code>templates/research-prompt-template.md</code>.</p>
+      <h2>5. Write the frontmatter</h2>
+      <pre><code>---
+title: My Prompt
+description: What it helps someone do.
+category: development
+subcategory: code-review
+type: coding-agent
+tools:
+  - repository-aware-coding-agents
+tags:
+  - code-review
+featured: false
+status: draft
+---</code></pre>
+      <h2>6. Write the prompt</h2>
+      <p>Keep the reusable prompt inside a <code>## Prompt</code> fenced code block. Add <code>## When to use</code>, <code>## What you need to provide</code>, <code>## Usage notes</code>, and <code>## Expected outcome</code> only when they are useful.</p>
+      <h2>7. Preview locally</h2>
+      <pre><code>npm install
+npm run dev</code></pre>
+      <p>Open the printed local URL and check the prompt page, category page, search, and filters.</p>
+      <h2>8. Submit</h2>
+      <p>Commit the Markdown file and open a pull request. Explain what the prompt does and when it is useful.</p>
+      <h2>Complete example</h2>
+      <p>See <a href={withBase('/prompts/development/code-review/senior-code-reviewer/')}>Senior Code Reviewer</a> for a complete migrated prompt.</p>
+    </div>
+  </section>
+</Layout>

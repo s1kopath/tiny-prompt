@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<Layout title="Prompt format" description="Reference for tiny-prompt Markdown files and frontmatter.">
+  <section class="container max-w-4xl py-14 md:py-20">
+    <Breadcrumbs prompt={{ title: 'Prompt format', description: '', category: 'general', categoryName: 'Docs' }} />
+    <p class="section-kicker mt-8 text-[var(--color-accent)]">Reference</p>
+    <h1 class="mt-4">Prompt format</h1>
+    <div class="prose-prompt mt-8 max-w-none">
+      <h2>Required fields</h2>
+      <ul>
+        <li><code>title</code>: human-readable prompt title.</li>
+        <li><code>description</code>: one sentence describing the outcome.</li>
+        <li><code>category</code>: folder name under <code>prompts/</code>.</li>
+        <li><code>type</code>: one of <code>general</code>, <code>coding-agent</code>, <code>research</code>, <code>writing</code>, <code>product-planning</code>, or <code>qa</code>.</li>
+      </ul>
+      <h2>Optional fields</h2>
+      <ul>
+        <li><code>subcategory</code>: nested folder name.</li>
+        <li><code>difficulty</code>: <code>beginner</code>, <code>intermediate</code>, or <code>advanced</code>.</li>
+        <li><code>tools</code>: list of compatible tools or agent types actually tested.</li>
+        <li><code>tags</code>: lowercase search terms.</li>
+        <li><code>featured</code>: boolean; use sparingly.</li>
+        <li><code>status</code>: <code>draft</code>, <code>starter</code>, or <code>tested</code>.</li>
+        <li><code>updated</code>: ISO date, only when the date is known.</li>
+      </ul>
+      <h2>Allowed categories</h2>
+      <p>Categories are discovered from directories: <code>development</code>, <code>design</code>, <code>product</code>, <code>project-management</code>, <code>testing</code>, <code>content</code>, and <code>general</code>. Additional category folders are allowed, but add a name and description in <code>src/lib/config.ts</code>.</p>
+      <h2>Body sections</h2>
+      <p>Use ordinary Markdown after the frontmatter. Recommended sections are <code>When to use</code>, <code>What you need to provide</code>, <code>Prompt</code>, <code>Usage notes</code>, and <code>Expected outcome</code>. Only <code>Prompt</code> is required for the copy button to have clean content.</p>
+      <h2>Valid example</h2>
+      <pre><code>---
+title: Review a Pull Request
+description: Find correctness and security issues before merge.
+category: development
+subcategory: code-review
+type: coding-agent
+tools:
+  - repository-aware-coding-agents
+tags:
+  - code-review
+  - security
+featured: false
+status: draft
+---</code></pre>
+      <h2>Invalid examples</h2>
+      <ul>
+        <li>Missing <code>title</code>, <code>description</code>, <code>category</code>, or <code>type</code>.</li>
+        <li>Using a category that does not match the folder.</li>
+        <li>Using an unsupported <code>type</code> value.</li>
+        <li>Inventing dates, compatibility, or difficulty.</li>
+      </ul>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,17 @@
+---
+import { withBase } from '../lib/config';
+---
+
+<div id="pagefind-search" class="mt-8"></div>
+
+<script define:vars={{ bundlePath: withBase('/pagefind/') }}>
+  const script = document.createElement('script');
+  script.src = `${bundlePath}pagefind-ui.js`;
+  script.async = true;
+  script.onload = () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({ element: '#pagefind-search', bundlePath, showSubResults: true });
+    }
+  };
+  document.head.appendChild(script);
+</script>

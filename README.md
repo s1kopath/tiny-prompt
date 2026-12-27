@@ -4,7 +4,11 @@
 
 A growing collection of practical, reusable AI prompts for software development, UI/UX design, product planning, project management, QA, and everyday work.
 
-This repository is a personal prompt library — a place to collect, organize, improve, and share prompts that solve real problems.
+This repository is a Markdown-first prompt library and a static website generated from the files in `prompts/`.
+
+## Live website
+
+The site is built for GitHub Pages. The production URL will be available after deployment.
 
 ## Why tiny-prompt?
 
@@ -12,33 +16,61 @@ Not every task needs a complicated prompt. Sometimes a small, well-structured in
 
 The goal is to keep useful prompts accessible, reusable, and easy to share.
 
-## Categories
+## Technology stack
 
-| Category | Description |
-|---|---|
-| [Development](prompts/development/) | Coding, debugging, refactoring, code reviews |
-| [Design](prompts/design/) | UI/UX, visual design, design audits |
-| [Product](prompts/product/) | Feature planning, requirements, product strategy |
-| [Project Management](prompts/project-management/) | Planning, reporting, estimation, communication |
-| [Testing & QA](prompts/testing/) | Test cases, QA audits, bug reporting |
-| [Content](prompts/content/) | Writing, marketing, SEO |
-| [General](prompts/general/) | Research, brainstorming, productivity |
+- Astro static site generator
+- TypeScript
+- Tailwind CSS
+- Astro Content Collections
+- Pagefind search
+- Lucide icons
 
-## How to use
+## Project structure
 
-1. Browse the `prompts/` directory.
-2. Find a prompt that matches your task.
-3. Open its Markdown file.
-4. Copy the content under **Prompt** into your preferred AI tool.
-5. Replace placeholders such as `[PROJECT_NAME]` with your own information.
+```text
+prompts/          # Markdown prompt content (canonical source)
+templates/        # Starter templates for new prompts
+src/              # Astro site source
+  pages/          # Routes
+  components/     # Reusable UI components
+  lib/            # Prompt loading, config, search helpers
+  styles/         # Global CSS
+docs/             # Contribution and deployment guides
+public/           # Static assets
+```
 
-## Compatible tools
+## Local development
 
-Prompts are designed to be adaptable across ChatGPT, Codex, Claude, Claude Code, Cursor, GitHub Copilot, Gemini, and other AI tools. Compatibility may vary by prompt.
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Astro.
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+The build generates `dist/` and runs Pagefind indexing.
+
+## Adding a prompt
+
+See [docs/ADDING_PROMPTS.md](docs/ADDING_PROMPTS.md) for a step-by-step guide.
+
+Short version:
+
+1. Create a Markdown file under `prompts/<category>/<subcategory>/`.
+2. Add the required frontmatter.
+3. Include a `## Prompt` section.
+4. Build and preview.
 
 ## Contributing
 
-Have a useful prompt? Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

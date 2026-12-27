@@ -1,3 +1,20 @@
+---
+title: Generate a SaaS Feature List
+description: Turn a product idea into a structured, implementation-aware feature specification.
+category: product
+subcategory: feature-planning
+type: product-planning
+tools:
+  - general-ai-assistants
+tags:
+  - saas
+  - product-planning
+  - feature-list
+  - mvp
+featured: true
+status: starter
+---
+
 # Generate a SaaS Feature List
 
 > Turn a product idea into a structured, implementation-aware feature specification.

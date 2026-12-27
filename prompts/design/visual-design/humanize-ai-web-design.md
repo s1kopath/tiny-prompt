@@ -1,3 +1,22 @@
+---
+title: Humanize AI-Generated Web Design
+description: Transform generic AI-generated websites into distinctive digital experiences.
+category: design
+subcategory: visual-design
+type: coding-agent
+difficulty: intermediate
+tools:
+  - coding-agents
+tags:
+  - ui
+  - ux
+  - web-design
+  - visual-identity
+  - art-direction
+featured: true
+status: starter
+---
+
 # Humanize AI-Generated Web Design
 
 > Turn a generic-looking AI-generated website into a distinctive, intentional digital experience.

@@ -1,0 +1,185 @@
+---
+import { ArrowLeft, ArrowRight, Copy, ExternalLink, Heart, Link, Share2 } from '@lucide/astro';
+import type { PromptEntry } from '../lib/prompts';
+import { categoryPath, promptPath, promptSourcePath } from '../lib/prompts';
+import { getSections } from '../lib/prompts';
+import { renderMarkdown } from '../lib/markdown';
+import { categoryMeta, site } from '../lib/config';
+
+interface Props {
+  prompt: PromptEntry;
+  previous?: PromptEntry;
+  next?: PromptEntry;
+  related: PromptEntry[];
+  index: number;
+  total: number;
+}
+
+const { prompt, previous, next, related, index, total } = Astro.props;
+const sections = getSections(prompt.body);
+const promptHtml = renderMarkdown(sections.promptMarkdown || prompt.body);
+const categoryName = categoryMeta[prompt.data.category]?.name ?? prompt.data.category;
+const subcategory = prompt.id.split('/')[1] ?? '';
+const sourceUrl = `${site.github}/blob/main/${promptSourcePath(prompt)}`;
+const path = promptPath(prompt);
+const pageUrl = new URL(path, Astro.site).toString();
+---
+
+<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+  <article>
+    <div class="flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-[var(--color-ink-soft)]">
+      <a class="hover:text-[var(--color-accent)]" href={categoryPath(prompt.data.category)}>{categoryName}</a>
+      {subcategory && <span>/ {subcategory.replaceAll('-', ' ')}</span>}
+      <span class="tag normal-case tracking-normal">{prompt.data.type}</span>
+    </div>
+    <h1 class="mt-5 max-w-4xl">{prompt.data.title}</h1>
+    <p class="mt-5 max-w-3xl text-xl text-[var(--color-ink-soft)]">{prompt.data.description}</p>
+
+    <div class="mt-8 flex flex-wrap gap-2" aria-label="Prompt metadata">
+      {prompt.data.tags.map((tag: string) => <a class="tag hover:border-[var(--color-accent)]" href={`/prompts/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}
+      {prompt.data.tools.map((tool: string) => <a class="tag hover:border-[var(--color-accent)]" href={`/prompts/?tool=${encodeURIComponent(tool)}`}>{tool}</a>)}
+      {prompt.data.difficulty && <span class="tag">{prompt.data.difficulty}</span>}
+      <span class="tag">{prompt.data.status}</span>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3" data-prompt-actions data-prompt-key={prompt.id} data-prompt-markdown={sections.promptMarkdown} data-page-url={pageUrl}>
+      <button class="button" type="button" data-copy-prompt><Copy size={18} aria-hidden="true" /> Copy prompt</button>
+      <button class="button-secondary" type="button" data-copy-link><Link size={18} aria-hidden="true" /> Copy link</button>
+      <button class="button-secondary" type="button" data-share><Share2 size={18} aria-hidden="true" /> Share</button>
+      <button class="icon-button" type="button" data-favorite aria-label="Favorite prompt"><Heart size={18} aria-hidden="true" /></button>
+      <a class="button-secondary" href={sourceUrl} rel="noreferrer" target="_blank"><ExternalLink size={18} aria-hidden="true" /> Markdown source</a>
+      <span class="self-center text-sm text-[var(--color-ink-soft)]" data-action-status aria-live="polite"></span>
+    </div>
+
+    <div class="mt-10 border border-[var(--color-line)] bg-[var(--color-paper-strong)] p-5 md:p-8">
+      <div class="mb-6 flex items-center justify-between gap-4 border-b border-[var(--color-line)] pb-4">
+        <div>
+          <p class="section-kicker text-[var(--color-accent)]">Reusable prompt</p>
+          <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Copy this block into your AI tool. Notes below are not included.</p>
+        </div>
+        <span class="font-display text-sm text-[var(--color-ink-soft)]">{index + 1} / {total}</span>
+      </div>
+      <div class="prose-prompt max-w-none" data-prompt-content set:html={promptHtml} />
+    </div>
+
+    {(sections.whenToUse || sections.whatToProvide) && (
+      <section class="mt-12 grid gap-6 md:grid-cols-2">
+        {sections.whenToUse && (
+          <div class="border border-[var(--color-line)] p-6">
+            <h2 class="text-2xl">When to use</h2>
+            <div class="prose-prompt mt-4" set:html={renderMarkdown(sections.whenToUse)} />
+          </div>
+        )}
+        {sections.whatToProvide && (
+          <div class="border border-[var(--color-line)] p-6">
+            <h2 class="text-2xl">What to provide</h2>
+            <div class="prose-prompt mt-4" set:html={renderMarkdown(sections.whatToProvide)} />
+          </div>
+        )}
+      </section>
+    )}
+
+    {(sections.usageNotes || sections.expectedOutcome) && (
+      <section class="mt-12 grid gap-6 lg:grid-cols-2">
+        {sections.usageNotes && (
+          <div class="border-l-2 border-[var(--color-moss)] pl-5">
+            <h2 class="text-2xl">Usage notes</h2>
+            <div class="prose-prompt mt-4" set:html={renderMarkdown(sections.usageNotes)} />
+          </div>
+        )}
+        {sections.expectedOutcome && (
+          <div class="border-l-2 border-[var(--color-accent)] pl-5">
+            <h2 class="text-2xl">Expected outcome</h2>
+            <div class="prose-prompt mt-4" set:html={renderMarkdown(sections.expectedOutcome)} />
+          </div>
+        )}
+      </section>
+    )}
+
+    <nav class="mt-14 grid gap-3 border-t border-[var(--color-line)] pt-6 sm:grid-cols-2" aria-label="Prompt navigation">
+      {previous ? (
+        <a class="group border border-[var(--color-line)] p-4 hover:border-[var(--color-accent)]" href={promptPath(previous)}>
+          <span class="inline-flex items-center gap-2 text-sm text-[var(--color-ink-soft)]"><ArrowLeft size={16} aria-hidden="true" /> Previous</span>
+          <span class="mt-2 block font-bold group-hover:text-[var(--color-accent)]">{previous.data.title}</span>
+        </a>
+      ) : <span />}
+      {next && (
+        <a class="group border border-[var(--color-line)] p-4 text-right hover:border-[var(--color-accent)] sm:col-start-2" href={promptPath(next)}>
+          <span class="inline-flex items-center justify-end gap-2 text-sm text-[var(--color-ink-soft)]">Next <ArrowRight size={16} aria-hidden="true" /></span>
+          <span class="mt-2 block font-bold group-hover:text-[var(--color-accent)]">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+
+  <aside class="space-y-8">
+    <div class="metadata-panel p-5">
+      <h2 class="text-xl">Details</h2>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div><dt class="font-bold text-[var(--color-ink-soft)]">Category</dt><dd class="mt-1"><a class="underline decoration-[var(--color-line)] underline-offset-4" href={categoryPath(prompt.data.category)}>{categoryName}</a></dd></div>
+        {subcategory && <div><dt class="font-bold text-[var(--color-ink-soft)]">Subcategory</dt><dd class="mt-1 capitalize">{subcategory.replaceAll('-', ' ')}</dd></div>}
+        <div><dt class="font-bold text-[var(--color-ink-soft)]">Type</dt><dd class="mt-1">{prompt.data.type}</dd></div>
+        {prompt.data.difficulty && <div><dt class="font-bold text-[var(--color-ink-soft)]">Difficulty</dt><dd class="mt-1 capitalize">{prompt.data.difficulty}</dd></div>}
+        <div><dt class="font-bold text-[var(--color-ink-soft)]">Status</dt><dd class="mt-1 capitalize">{prompt.data.status}</dd></div>
+        {prompt.data.updated && <div><dt class="font-bold text-[var(--color-ink-soft)]">Updated</dt><dd class="mt-1">{prompt.data.updated.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}</dd></div>}
+      </dl>
+    </div>
+    {related.length > 0 && (
+      <div>
+        <h2 class="text-xl">Related prompts</h2>
+        <ul class="mt-4 space-y-3">
+          {related.map((item) => (
+            <li><a class="block border border-[var(--color-line)] p-3 text-sm font-bold hover:border-[var(--color-accent)]" href={promptPath(item)}>{item.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </aside>
+</div>
+
+<script>
+  const actions = document.querySelector('[data-prompt-actions]');
+  if (actions instanceof HTMLElement) {
+    const status = actions.querySelector<HTMLElement>('[data-action-status]');
+    const favoriteButton = actions.querySelector<HTMLButtonElement>('[data-favorite]');
+    const key = 'tiny-prompt:favorites';
+    const favorites = new Set<string>(JSON.parse(localStorage.getItem(key) ?? '[]'));
+    const promptKey = actions.dataset.promptKey ?? location.pathname;
+    const updateFavorite = () => favoriteButton?.classList.toggle('text-[var(--color-accent)]', favorites.has(promptKey));
+    updateFavorite();
+
+    const say = (message: string) => { if (status) { status.textContent = message; window.setTimeout(() => { status.textContent = ''; }, 1800); } };
+    const copyText = async (text: string) => {
+      if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    };
+
+    actions.querySelector('[data-copy-prompt]')?.addEventListener('click', async () => {
+      const markdown = actions.dataset.promptMarkdown ?? '';
+      try { await copyText(markdown); say('Prompt copied'); } catch { say('Copy failed'); }
+    });
+    actions.querySelector('[data-copy-link]')?.addEventListener('click', async () => {
+      try { await copyText(actions.dataset.pageUrl ?? location.href); say('Link copied'); } catch { say('Copy failed'); }
+    });
+    actions.querySelector('[data-share]')?.addEventListener('click', async () => {
+      const data = { title: document.title, url: actions.dataset.pageUrl ?? location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); return; } catch (error) { if (error instanceof DOMException && error.name === 'AbortError') return; }
+      }
+      try { await copyText(data.url); say('Link copied'); } catch { say('Copy failed'); }
+    });
+    favoriteButton?.addEventListener('click', () => {
+      if (favorites.has(promptKey)) favorites.delete(promptKey); else favorites.add(promptKey);
+      localStorage.setItem(key, JSON.stringify([...favorites]));
+      updateFavorite();
+      say(favorites.has(promptKey) ? 'Saved to favorites' : 'Removed from favorites');
+    });
+  }
+</script>

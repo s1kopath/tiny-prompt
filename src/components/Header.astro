@@ -1,0 +1,43 @@
+---
+import { ArrowRight, Menu, Search } from '@lucide/astro';
+import GithubIcon from './GithubIcon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site, withBase } from '../lib/config';
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-paper)_92%,transparent)] backdrop-blur">
+  <div class="container flex h-16 items-center justify-between gap-4">
+    <a href={withBase('/')} class="font-display text-2xl font-semibold tracking-tight" aria-label="tiny-prompt home">tiny<span class="text-[var(--color-accent)]">/</span>prompt</a>
+    <nav class="hidden items-center gap-6 text-sm font-semibold lg:flex" aria-label="Primary">
+      <a class="hover:text-[var(--color-accent)]" href={withBase('/prompts/')}>Prompts</a>
+      <a class="hover:text-[var(--color-accent)]" href={withBase('/categories/')}>Categories</a>
+      <a class="hover:text-[var(--color-accent)]" href={withBase('/search/')}>Search</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="icon-button hidden sm:inline-flex" type="button" data-open-search aria-label="Open search">
+        <Search size={19} aria-hidden="true" />
+      </button>
+      <ThemeToggle />
+      <a class="icon-button hidden md:inline-flex" href={site.github} aria-label="GitHub repository" rel="noreferrer" target="_blank">
+        <GithubIcon size={19} />
+      </a>
+      <a class="button hidden h-10 px-3 text-sm md:inline-flex" href={withBase('/prompts/')}>Browse prompts <ArrowRight size={16} aria-hidden="true" /></a>
+      <details class="relative lg:hidden">
+        <summary class="icon-button list-none" aria-label="Open navigation"><Menu size={20} aria-hidden="true" /></summary>
+        <nav class="absolute right-0 top-12 w-64 border border-[var(--color-line)] bg-[var(--color-paper)] p-4 shadow-lg" aria-label="Mobile">
+          <ul class="space-y-3 font-semibold">
+            <li><a class="block py-1" href={withBase('/prompts/')}>Prompts</a></li>
+            <li><a class="block py-1" href={withBase('/categories/')}>Categories</a></li>
+            <li><a class="block py-1" href={withBase('/search/')}>Search</a></li>
+            <li><a class="block py-1" href={site.github} rel="noreferrer" target="_blank">GitHub</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+  <div class="container pb-3 sm:hidden">
+    <button class="flex w-full items-center gap-2 border border-[var(--color-line)] px-3 py-2 text-left text-[var(--color-ink-soft)]" type="button" data-open-search>
+      <Search size={18} aria-hidden="true" /> Search prompts
+    </button>
+  </div>
+</header>

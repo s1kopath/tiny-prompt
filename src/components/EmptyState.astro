@@ -1,0 +1,19 @@
+---
+import { SearchX } from '@lucide/astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+
+const { title = 'Nothing here yet', description = 'Try adjusting your search or filters.', actionHref = '/prompts/', actionLabel = 'Browse all prompts' } = Astro.props;
+---
+
+<div class="border border-dashed border-[var(--color-line)] p-10 text-center">
+  <SearchX class="mx-auto text-[var(--color-accent)]" size={34} aria-hidden="true" />
+  <h2 class="mt-4 text-3xl">{title}</h2>
+  <p class="mx-auto mt-2 max-w-md text-[var(--color-ink-soft)]">{description}</p>
+  <a class="button mt-6" href={actionHref}>{actionLabel}</a>
+</div>

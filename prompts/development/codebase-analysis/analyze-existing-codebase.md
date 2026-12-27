@@ -1,3 +1,20 @@
+---
+title: Analyze an Existing Codebase
+description: Build an accurate understanding of an unfamiliar project before making changes.
+category: development
+subcategory: codebase-analysis
+type: coding-agent
+tools:
+  - repository-aware-coding-agents
+tags:
+  - codebase
+  - architecture
+  - onboarding
+  - technical-documentation
+featured: true
+status: starter
+---
+
 # Analyze an Existing Codebase
 
 > Build an accurate understanding of an unfamiliar project before making changes.

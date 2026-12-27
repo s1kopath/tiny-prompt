@@ -1,0 +1,18 @@
+---
+import { Search } from '@lucide/astro';
+---
+
+<div class="fixed inset-0 z-50 hidden" data-search-dialog aria-hidden="true">
+  <div class="absolute inset-0 bg-black/45" data-search-backdrop></div>
+  <section class="relative mx-auto mt-20 w-[min(92vw,42rem)] border border-[var(--color-line)] bg-[var(--color-paper)] shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="flex items-center gap-3 border-b border-[var(--color-line)] px-4">
+      <Search size={20} aria-hidden="true" />
+      <label class="sr-only" for="global-search-input">Search prompts</label>
+      <input id="global-search-input" class="h-14 w-full bg-transparent text-base outline-none" type="search" placeholder="Search prompts, tags, tools, and categories" autocomplete="off" />
+      <button class="icon-button" type="button" data-search-close aria-label="Close search"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="max-h-[65vh] overflow-y-auto p-2" data-search-results aria-live="polite"></div>
+    <div class="border-t border-[var(--color-line)] px-4 py-2 text-xs text-[var(--color-ink-soft)]">Press <kbd>Esc</kbd> to close. Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to navigate.</div>
+  </section>
+</div>
+

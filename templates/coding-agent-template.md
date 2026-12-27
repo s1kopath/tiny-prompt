@@ -1,22 +1,33 @@
-# [Coding Agent Prompt Name]
+# Coding agent template
 
-> [One-line description of the implementation or engineering task.]
+Use this template for prompts intended for repository-aware coding agents.
 
-## Metadata
+---
+title: Coding agent prompt title
+description: One sentence describing the implementation or review task.
+category: development
+subcategory: code-review
+type: coding-agent
+tools:
+  - repository-aware-coding-agents
+tags:
+  - coding
+  - implementation
+featured: false
+status: draft
+---
 
-- **Category:** Development
-- **Type:** Coding Agent
-- **Works with:** [Tools or agents, if tested]
-- **Tags:** [coding, implementation]
-- **Status:** Draft / Tested
+# Coding agent prompt title
+
+> One-line description.
 
 ## When to use
 
-[Explain when this prompt should be run.]
+Explain when this prompt should be run.
 
-## Before you start
+## What you need to provide
 
-[List relevant repository context, requirements, screenshots, design files, or access the agent needs.]
+List repository context, requirements, screenshots, design files, or access the agent needs.
 
 ## Prompt
 
@@ -31,13 +42,13 @@ Act as a senior software engineer working carefully within the existing project.
 [Provide project-specific context and constraints.]
 
 # Instructions
-1. Inspect the existing codebase and understand its architecture before making changes.
-2. Identify the best implementation approach and explain any important assumptions.
+1. Inspect the existing codebase before making changes.
+2. Identify the best implementation approach and state assumptions.
 3. Preserve existing conventions and working functionality.
 4. Implement the solution in maintainable, well-structured code.
 5. Add or update tests where appropriate.
 6. Run relevant checks and fix issues introduced by the changes.
-7. Summarize what changed, important files, checks performed, and anything still requiring attention.
+7. Summarize what changed, important files, checks performed, and remaining risks.
 
 # Constraints
 - Do not invent requirements or credentials.
@@ -46,13 +57,13 @@ Act as a senior software engineer working carefully within the existing project.
 - Do not claim tests passed unless they were actually run.
 
 # Completion criteria
-[Define what must be true for the task to be considered complete.]
+[Define what must be true for the task to be complete.]
 ```
 
 ## Usage notes
 
-[Optional guidance and known limitations.]
+Optional guidance and known limitations.
 
 ## Expected outcome
 
-[Describe the implementation and handoff expected from the agent.]
+Describe the implementation and handoff expected from the agent.

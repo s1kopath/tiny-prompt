@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: /tiny-prompt/sitemap-index.xml

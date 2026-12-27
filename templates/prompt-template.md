@@ -1,33 +1,50 @@
-# [Prompt Name]
+# Prompt template
 
-> [One-line description of what this prompt helps achieve.]
+Use this template for general-purpose prompts.
 
-## Metadata
+---
+title: Prompt title
+description: One sentence describing the outcome.
+category: general
+subcategory: brainstorming
+type: general
+tools:
+  - general-ai-assistants
+tags:
+  - tag-one
+  - tag-two
+featured: false
+status: draft
+---
 
-- **Category:** [Category]
-- **Type:** General / Coding Agent / Research / Writing
-- **Works with:** [Tools or models, if tested]
-- **Tags:** [tag-one, tag-two]
-- **Status:** Draft / Tested
+# Prompt title
+
+> One-line description.
 
 ## When to use
 
-[Explain the situation in which this prompt is useful.]
+Explain the situation where this prompt is useful.
 
 ## What you need to provide
 
-[List any context, files, links, or inputs the user should provide. Write "None" if not applicable.]
+List required context, files, links, or inputs. Write "None" if not applicable.
 
 ## Prompt
 
 ```text
-[Insert the complete reusable prompt here. Use clear placeholders such as [PROJECT_NAME].]
+Act as a helpful assistant.
+
+[DESCRIBE THE TASK]
+
+[ADD CONTEXT AND CONSTRAINTS]
+
+[DEFINE THE EXPECTED OUTPUT]
 ```
 
 ## Usage notes
 
-[Optional customization tips, limitations, or lessons learned.]
+Optional customization tips or limitations.
 
 ## Expected outcome
 
-[Describe what a useful result should contain.]
+Describe what a useful result should contain.

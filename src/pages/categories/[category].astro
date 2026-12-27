@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import PromptFilters from '../../components/PromptFilters.astro';
+import PromptList from '../../components/PromptList.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { categoryPath, getCategories, getPrompts, sortPrompts } from '../../lib/prompts';
+
+export async function getStaticPaths() {
+  const prompts = await getPrompts();
+  return getCategories(prompts).map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const allPrompts = await getPrompts();
+const allCategories = getCategories(allPrompts);
+const categoryPrompts = allPrompts.filter((prompt) => prompt.data.category === category.slug);
+const subcategories = [...new Set(categoryPrompts.map((prompt) => prompt.id.split('/')[1]).filter(Boolean))];
+const sortParam = Astro.url.searchParams.get('sort') ?? 'title';
+const sort = ['title', 'updated', 'featured'].includes(sortParam) ? sortParam as 'title' | 'updated' | 'featured' : 'title';
+const prompts = sortPrompts(categoryPrompts, sort);
+const types = [...new Set(categoryPrompts.map((prompt) => prompt.data.type))].sort();
+const tools = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tools))].sort();
+const tags = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tags))].sort();
+---
+
+<Layout title={category.name} description={category.description}>
+  <section class="container py-14 md:py-20">
+    <Breadcrumbs prompt={{ title: category.name, description: category.description, category: category.slug, categoryName: category.name }} />
+    <div class="mt-8 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="section-kicker text-[var(--color-accent)]">Category</p>
+        <h1 class="mt-4">{category.name}</h1>
+        <p class="mt-5 text-lg text-[var(--color-ink-soft)]">{category.description}</p>
+        <p class="mt-6 font-display text-5xl">{category.count} <span class="text-base text-[var(--color-ink-soft)]">prompts</span></p>
+        {subcategories.length > 0 && (
+          <div class="mt-8">
+            <h2 class="text-xl">Subcategories</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {subcategories.map((subcategory) => <li class="tag">{subcategory.replaceAll('-', ' ')}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+      <div>
+        <PromptFilters categories={[category]} types={types} tools={tools} tags={tags} basePath={`/categories/${category.slug}/`} />
+      </div>
+    </div>
+    <div class="mt-10">
+      {prompts.length ? <PromptList prompts={prompts} columns="two" /> : <EmptyState title="No prompts in this category" description="This category may be empty or the filters may be too narrow." actionHref={categoryPath(category.slug)} />}
+    </div>
+  </section>
+  <section class="container border-t border-[var(--color-line)] py-14">
+    <h2 class="text-3xl">Other categories</h2>
+    <div class="mt-8 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
+      {allCategories.filter((item) => item.slug !== category.slug).slice(0, 3).map((item) => <CategoryCard category={item} />)}
+    </div>
+  </section>
+</Layout>

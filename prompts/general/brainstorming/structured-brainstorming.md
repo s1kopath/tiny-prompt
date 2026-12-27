@@ -1,3 +1,19 @@
+---
+title: Structured Brainstorming
+description: Explore a problem creatively while turning ideas into practical next steps.
+category: general
+subcategory: brainstorming
+type: general
+tools:
+  - general-ai-assistants
+tags:
+  - brainstorming
+  - ideation
+  - problem-solving
+featured: true
+status: starter
+---
+
 # Structured Brainstorming
 
 > Explore a problem creatively while turning ideas into practical next steps.

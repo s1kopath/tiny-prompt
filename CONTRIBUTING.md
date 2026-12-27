@@ -1,27 +1,34 @@
 # Contributing to tiny-prompt
 
-Thanks for helping make tiny-prompt more useful!
+Thanks for helping make tiny-prompt more useful.
 
 The goal is to build a collection of practical, reusable prompts that solve real-world problems.
 
+## Quick start
+
+1. Search the existing prompts to avoid duplicates.
+2. Copy a template from `templates/`.
+3. Create a Markdown file under the correct `prompts/<category>/<subcategory>/` folder.
+4. Fill in the YAML frontmatter and prompt sections.
+5. Run `npm run check` and `npm run build`.
+6. Open a pull request.
+
 ## Contribution guidelines
 
-1. Keep prompts clear and easy to understand.
-2. Use descriptive filenames in lowercase with hyphens.
-3. Place prompts in the most relevant category.
-4. Follow the template in `templates/prompt-template.md` or `templates/coding-agent-template.md`.
-5. Keep prompts reusable; avoid tying them to one project unless that is their purpose.
-6. Include usage notes when additional context is helpful.
-7. Avoid duplicates and prompts that make vague promises.
-8. Never include private credentials, API keys, personal data, or confidential project information.
+- Keep prompts clear and easy to understand.
+- Use descriptive lowercase filenames with hyphens.
+- Place prompts in the most relevant category.
+- Follow the schema in `docs/PROMPT_FORMAT.md`.
+- Keep prompts reusable; avoid tying them to one project unless that is their purpose.
+- Include usage notes when additional context is helpful.
+- Avoid duplicates and prompts that make vague promises.
+- Never include private credentials, API keys, personal data, or confidential project information.
 
-## Adding a prompt
+## Documentation
 
-1. Fork the repository.
-2. Create a Markdown file in the appropriate `prompts/` subdirectory.
-3. Complete the relevant template.
-4. Check spelling, placeholders, and instructions.
-5. Submit a pull request with a short explanation of what the prompt does and when it is useful.
+- [How to add a prompt](docs/ADDING_PROMPTS.md)
+- [Prompt format reference](docs/PROMPT_FORMAT.md)
+- [GitHub Pages deployment](docs/GITHUB_PAGES.md)
 
 ## Quality checklist
 
