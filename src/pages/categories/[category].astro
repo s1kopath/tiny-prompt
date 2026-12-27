@@ -5,7 +5,7 @@ import CategoryCard from '../../components/CategoryCard.astro';
 import PromptFilters from '../../components/PromptFilters.astro';
 import PromptList from '../../components/PromptList.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import { categoryPath, getCategories, getPrompts, sortPrompts } from '../../lib/prompts';
+import { getCategories, getPrompts, sortPrompts } from '../../lib/prompts';
 
 export async function getStaticPaths() {
   const prompts = await getPrompts();
@@ -17,9 +17,7 @@ const allPrompts = await getPrompts();
 const allCategories = getCategories(allPrompts);
 const categoryPrompts = allPrompts.filter((prompt) => prompt.data.category === category.slug);
 const subcategories = [...new Set(categoryPrompts.map((prompt) => prompt.id.split('/')[1]).filter(Boolean))];
-const sortParam = Astro.url.searchParams.get('sort') ?? 'title';
-const sort = ['title', 'updated', 'featured'].includes(sortParam) ? sortParam as 'title' | 'updated' | 'featured' : 'title';
-const prompts = sortPrompts(categoryPrompts, sort);
+const prompts = sortPrompts(categoryPrompts, 'title');
 const types = [...new Set(categoryPrompts.map((prompt) => prompt.data.type))].sort();
 const tools = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tools))].sort();
 const tags = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tags))].sort();
@@ -45,10 +43,14 @@ const tags = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tags))]
       </div>
       <div>
         <PromptFilters categories={[category]} types={types} tools={tools} tags={tags} basePath={`/categories/${category.slug}/`} />
+        <p class="mt-4 text-sm text-[var(--color-ink-soft)]"><span data-result-count class="font-bold text-[var(--color-ink)]">{categoryPrompts.length}</span> matching prompts</p>
       </div>
     </div>
     <div class="mt-10">
-      {prompts.length ? <PromptList prompts={prompts} columns="two" /> : <EmptyState title="No prompts in this category" description="This category may be empty or the filters may be too narrow." actionHref={categoryPath(category.slug)} />}
+      <PromptList prompts={prompts} columns="two" />
+      <div data-empty-state hidden>
+        <EmptyState title="No matching prompts" description="Try a broader search or clear one of the active filters." />
+      </div>
     </div>
   </section>
   <section class="container border-t border-[var(--color-line)] py-14">
@@ -58,3 +60,19 @@ const tags = [...new Set(categoryPrompts.flatMap((prompt) => prompt.data.tags))]
     </div>
   </section>
 </Layout>
+
+<script>
+  import { initPromptFilters } from '../../lib/filter-prompts';
+  initPromptFilters();
+
+  // Keep the URL and form state synchronized after browser navigation.
+  const form = document.querySelector('[data-prompt-filters]');
+  if (form instanceof HTMLFormElement && !form.dataset.valuesInitialized) {
+    form.dataset.valuesInitialized = 'true';
+    const params = new URLSearchParams(window.location.search);
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((field) => {
+      const value = params.get(field.name);
+      if (value !== null) field.value = value;
+    });
+  }
+</script>

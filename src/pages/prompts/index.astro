@@ -7,37 +7,11 @@ import { getCategories, getPrompts, sortPrompts } from '../../lib/prompts';
 
 const allPrompts = await getPrompts();
 const categories = getCategories(allPrompts);
-const params = Astro.url.searchParams;
-const query = (params.get('q') ?? '').trim().toLowerCase();
-const category = params.get('category') ?? '';
-const type = params.get('type') ?? '';
-const tool = params.get('tool') ?? '';
-const tag = params.get('tag') ?? '';
-const sortParam = params.get('sort') ?? 'title';
-const sort = ['title', 'updated', 'featured'].includes(sortParam) ? sortParam as 'title' | 'updated' | 'featured' : 'title';
+const prompts = sortPrompts(allPrompts, 'title');
 
 const types = [...new Set(allPrompts.map((prompt) => prompt.data.type))].sort();
 const tools = [...new Set(allPrompts.flatMap((prompt) => prompt.data.tools))].sort();
 const tags = [...new Set(allPrompts.flatMap((prompt) => prompt.data.tags))].sort();
-
-let prompts = allPrompts.filter((prompt) => {
-  const searchable = [
-    prompt.data.title,
-    prompt.data.description,
-    prompt.data.category,
-    prompt.id,
-    prompt.body,
-    ...prompt.data.tags,
-    ...prompt.data.tools,
-  ].join(' ').toLowerCase();
-  return (!query || query.split(/\s+/).every((term) => searchable.includes(term)))
-    && (!category || prompt.data.category === category)
-    && (!type || prompt.data.type === type)
-    && (!tool || prompt.data.tools.includes(tool))
-    && (!tag || prompt.data.tags.includes(tag));
-});
-
-prompts = sortPrompts(prompts, sort);
 ---
 
 <Layout title="Explore prompts" description="Search and filter every prompt in the tiny-prompt library.">
@@ -48,7 +22,7 @@ prompts = sortPrompts(prompts, sort);
         <h1>Explore prompts</h1>
         <p class="mt-4 max-w-2xl text-lg text-[var(--color-ink-soft)]">Find a practical starting point for your next task. Search content, metadata, tools, and tags without leaving the page.</p>
       </div>
-      <p class="font-display text-4xl" aria-live="polite">{prompts.length}<span class="ml-2 text-base text-[var(--color-ink-soft)]">of {allPrompts.length}</span></p>
+      <p class="font-display text-4xl" aria-live="polite"><span data-result-count>{allPrompts.length}</span><span class="ml-2 text-base text-[var(--color-ink-soft)]">of {allPrompts.length}</span></p>
     </div>
 
     <div class="mt-10">
@@ -56,12 +30,18 @@ prompts = sortPrompts(prompts, sort);
     </div>
 
     <div class="mt-8">
-      {prompts.length ? <PromptList prompts={prompts} columns="two" /> : <EmptyState title="No matching prompts" description="Try a broader search or clear one of the active filters." />}
+      <PromptList prompts={prompts} columns="two" />
+      <div data-empty-state hidden>
+        <EmptyState title="No matching prompts" description="Try a broader search or clear one of the active filters." />
+      </div>
     </div>
   </section>
 </Layout>
 
 <script>
+  import { initPromptFilters } from '../../lib/filter-prompts';
+  initPromptFilters();
+
   // Keep the URL and form state synchronized after browser navigation.
   const form = document.querySelector('[data-prompt-filters]');
   if (form instanceof HTMLFormElement && !form.dataset.valuesInitialized) {

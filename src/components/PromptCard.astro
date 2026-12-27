@@ -15,9 +15,20 @@ const { prompt, number, compact = false, large = false } = Astro.props;
 const categoryName = categoryMeta[prompt.data.category]?.name ?? prompt.data.category;
 const subcategory = prompt.id.split('/')[1] ?? '';
 const path = promptPath(prompt);
+const searchText = [
+  prompt.data.title,
+  prompt.data.description,
+  categoryName,
+  subcategory.replaceAll('-', ' '),
+  prompt.data.category,
+  prompt.data.type,
+  ...prompt.data.tags,
+  ...prompt.data.tools,
+  prompt.body,
+].join(' ').toLowerCase();
 ---
 
-<a href={path} class:list={['prompt-card catalog-card group grid p-5 transition-colors', compact && 'min-h-0', large && 'p-7 md:col-span-2 md:p-9']}>
+<a href={path} data-prompt-card data-title={prompt.data.title.toLowerCase()} data-category={prompt.data.category} data-type={prompt.data.type} data-tools={prompt.data.tools.join(' ')} data-tags={prompt.data.tags.join(' ')} data-updated={prompt.data.updated?.toISOString() ?? ''} data-featured={prompt.data.featured ? '1' : '0'} data-search={searchText} class:list={['prompt-card catalog-card group grid p-5 transition-colors', compact && 'min-h-0', large && 'p-7 md:col-span-2 md:p-9']}>
   <div class="flex items-baseline justify-between gap-3">
     <span class="mono-label text-[var(--color-ink-soft)]">{categoryName}{subcategory ? ` / ${subcategory.replaceAll('-', ' ')}` : ''}</span>
     {number && <span class="card-index mono-label">№ {number}</span>}
