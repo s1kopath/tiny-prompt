@@ -71,4 +71,6 @@ The site is configured for GitHub Pages. Set `PUBLIC_SITE_URL` and `PUBLIC_BASE_
 
 ## Git conventions
 
-- Do not add `Co-Authored-By` trailers or "Generated with" footers to commit messages. Use plain, concise commit messages.
+- Never commit on your own initiative. Always ask the user for approval before committing, and wait for an explicit go-ahead.
+- When committing, use a proper conventional format: a short imperative subject line (e.g. `feat:`, `fix:`, `docs:` as appropriate) focusing on the "why", with a blank line and an optional body explaining context. Keep it concise.
+- Do not add `Co-Authored-By` trailers or "Generated with" footers to commit messages.
