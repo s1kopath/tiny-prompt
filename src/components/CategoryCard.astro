@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Folder } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { categoryPath } from '../lib/prompts';
 
 interface Props {
@@ -7,16 +7,21 @@ interface Props {
 }
 
 const { category } = Astro.props;
+const countLabel = category.count === 1 ? '1 prompt' : `${category.count} prompts`;
 ---
 
-<a href={categoryPath(category.slug)} class="category-card group flex min-h-48 flex-col justify-between p-5">
-  <div>
-    <div class="flex items-center justify-between gap-3">
-      <Folder size={22} aria-hidden="true" class="text-[var(--color-accent)]" />
-      <span class="font-display text-3xl text-[var(--color-ink-soft)]">{String(category.count).padStart(2, '0')}</span>
-    </div>
-    <h3 class="mt-8 text-3xl">{category.name}</h3>
-    <p class="mt-3 text-sm text-[var(--color-ink-soft)]">{category.description}</p>
+<a href={categoryPath(category.slug)} class="category-card catalog-card group flex min-h-52 flex-col justify-between border border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-paper-strong)_55%,var(--color-paper))] p-6">
+  <div class="flex items-start justify-between gap-4">
+    <span class="mono-label text-[var(--color-ink-soft)]">{category.slug}</span>
+    <span class="card-index font-display text-4xl font-semibold text-[var(--color-ink-soft)]">{String(category.count).padStart(2, '0')}</span>
   </div>
-  <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold">Open category <ArrowRight size={16} aria-hidden="true" class="transition-transform group-hover:translate-x-1" /></span>
+  <div class="mt-8">
+    <h3 class="text-3xl transition-colors group-hover:text-[var(--color-accent)]">{category.name}</h3>
+    <p class="mt-3 max-w-md text-sm text-[var(--color-ink-soft)]">{category.description}</p>
+  </div>
+  <div class="mt-6 flex items-center gap-3 border-t border-[var(--color-line)] pt-4 text-sm font-bold">
+    <span>{countLabel}</span>
+    <span class="leader" aria-hidden="true"></span>
+    <ArrowRight size={17} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" />
+  </div>
 </a>

@@ -9,9 +9,9 @@ import { site, withBase } from '../lib/config';
   <div class="container flex h-16 items-center justify-between gap-4">
     <a href={withBase('/')} class="font-display text-2xl font-semibold tracking-tight" aria-label="tiny-prompt home">tiny<span class="text-[var(--color-accent)]">/</span>prompt</a>
     <nav class="hidden items-center gap-6 text-sm font-semibold lg:flex" aria-label="Primary">
-      <a class="hover:text-[var(--color-accent)]" href={withBase('/prompts/')}>Prompts</a>
-      <a class="hover:text-[var(--color-accent)]" href={withBase('/categories/')}>Categories</a>
-      <a class="hover:text-[var(--color-accent)]" href={withBase('/search/')}>Search</a>
+      <a class="nav-link hover:text-[var(--color-accent)]" href={withBase('/prompts/')}>Prompts</a>
+      <a class="nav-link hover:text-[var(--color-accent)]" href={withBase('/categories/')}>Categories</a>
+      <a class="nav-link hover:text-[var(--color-accent)]" href={withBase('/search/')}>Search</a>
     </nav>
     <div class="flex items-center gap-2">
       <button class="icon-button hidden sm:inline-flex" type="button" data-open-search aria-label="Open search">
