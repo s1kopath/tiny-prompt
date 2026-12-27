@@ -48,6 +48,7 @@ const resolvedBasePath = withBase(basePath);
       new FormData(form).forEach((value, key) => {
         if (typeof value === 'string' && value.trim()) params.set(key, value.trim());
       });
+      const query = params.toString();
       const url = `${basePath}${query ? `?${query}` : ''}`;
       history.pushState(null, '', url);
       document.dispatchEvent(new Event('prompt-filters:change'));
