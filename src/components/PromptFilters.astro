@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/config';
+
 interface Props {
   categories: Array<{ slug: string; name: string; count: number }>;
   types: string[];
@@ -8,6 +10,7 @@ interface Props {
 }
 
 const { categories, types, tools, tags, basePath = '/prompts/' } = Astro.props;
+const resolvedBasePath = withBase(basePath);
 ---
 
 <form class="grid gap-3 border border-[var(--color-line)] bg-[var(--color-paper-strong)] p-4 md:grid-cols-2 xl:grid-cols-5" data-prompt-filters>
@@ -31,11 +34,11 @@ const { categories, types, tools, tags, basePath = '/prompts/' } = Astro.props;
       <select class="ml-2 border border-[var(--color-line)] bg-[var(--color-paper)] px-3 py-2" name="sort"><option value="title">Alphabetical</option><option value="updated">Recently updated</option><option value="featured">Featured first</option></select>
     </label>
     <button class="button-secondary" type="submit">Apply filters</button>
-    <a class="font-bold text-[var(--color-accent)] underline underline-offset-4" href={basePath}>Clear all</a>
+    <a class="font-bold text-[var(--color-accent)] underline underline-offset-4" href={resolvedBasePath}>Clear all</a>
   </div>
 </form>
 
-<script define:vars={{ basePath }}>
+<script define:vars={{ basePath: resolvedBasePath }}>
   const form = document.querySelector('[data-prompt-filters]');
   if (form instanceof HTMLFormElement && !form.dataset.initialized) {
     form.dataset.initialized = 'true';

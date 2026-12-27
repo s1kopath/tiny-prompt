@@ -4,7 +4,7 @@ import type { PromptEntry } from '../lib/prompts';
 import { categoryPath, promptPath, promptSourcePath } from '../lib/prompts';
 import { getSections } from '../lib/prompts';
 import { renderMarkdown } from '../lib/markdown';
-import { categoryMeta, site } from '../lib/config';
+import { categoryMeta, site, withBase } from '../lib/config';
 
 interface Props {
   prompt: PromptEntry;
@@ -36,8 +36,8 @@ const pageUrl = new URL(path, Astro.site).toString();
     <p class="mt-5 max-w-3xl text-xl text-[var(--color-ink-soft)]">{prompt.data.description}</p>
 
     <div class="mt-8 flex flex-wrap gap-2" aria-label="Prompt metadata">
-      {prompt.data.tags.map((tag: string) => <a class="tag hover:border-[var(--color-accent)]" href={`/prompts/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}
-      {prompt.data.tools.map((tool: string) => <a class="tag hover:border-[var(--color-accent)]" href={`/prompts/?tool=${encodeURIComponent(tool)}`}>{tool}</a>)}
+      {prompt.data.tags.map((tag: string) => <a class="tag hover:border-[var(--color-accent)]" href={withBase(`/prompts/?tag=${encodeURIComponent(tag)}`)}>#{tag}</a>)}
+      {prompt.data.tools.map((tool: string) => <a class="tag hover:border-[var(--color-accent)]" href={withBase(`/prompts/?tool=${encodeURIComponent(tool)}`)}>{tool}</a>)}
       {prompt.data.difficulty && <span class="tag">{prompt.data.difficulty}</span>}
       <span class="tag">{prompt.data.status}</span>
     </div>

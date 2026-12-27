@@ -1,5 +1,6 @@
 ---
 import { SearchX } from '@lucide/astro';
+import { withBase } from '../lib/config';
 
 interface Props {
   title?: string;
@@ -15,5 +16,5 @@ const { title = 'Nothing here yet', description = 'Try adjusting your search or 
   <SearchX class="mx-auto text-[var(--color-accent)]" size={34} aria-hidden="true" />
   <h2 class="mt-4 text-3xl">{title}</h2>
   <p class="mx-auto mt-2 max-w-md text-[var(--color-ink-soft)]">{description}</p>
-  <a class="button mt-6" href={actionHref}>{actionLabel}</a>
+  <a class="button mt-6" href={withBase(actionHref)}>{actionLabel}</a>
 </div>

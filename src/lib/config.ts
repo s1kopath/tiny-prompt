@@ -2,6 +2,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export function withBase(path = '/') {
   if (/^https?:\/\//.test(path) || path.startsWith('#') || path.startsWith('mailto:')) return path;
+  if (base && (path === base || path.startsWith(`${base}/`))) return path;
   return `${base}${path === '/' ? '/' : path}`;
 }
 

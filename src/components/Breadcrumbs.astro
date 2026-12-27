@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/config';
+
 interface Props {
   prompt: {
     title: string;
@@ -12,7 +14,7 @@ interface Props {
 const { prompt } = Astro.props;
 const categoryPath = `/categories/${prompt.category}/`;
 const items = [
-  { label: 'Prompts', href: '/prompts/' },
+  { label: 'Prompts', href: withBase('/prompts/') },
   { label: prompt.categoryName, href: categoryPath },
   { label: prompt.title },
 ];
