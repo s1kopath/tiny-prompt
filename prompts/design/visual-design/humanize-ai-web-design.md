@@ -15,6 +15,7 @@ tags:
   - art-direction
 featured: true
 status: starter
+updated: 2026-12-27
 ---
 
 # Humanize AI-Generated Web Design
@@ -45,58 +46,109 @@ Use this after an initial website implementation when the result feels polished 
 ```text
 Act as a senior product designer, creative director, and experienced frontend engineer.
 
-OBJECTIVE
-Audit and improve the existing website so it feels intentionally art-directed and distinctive—not like a generic AI website template.
+Your task is to evaluate and improve the existing website's visual identity and user experience.
 
-FIRST: UNDERSTAND, THEN DESIGN
-1. Inspect the existing application, its purpose, audience, pages, components, and technical constraints.
-2. Review the current visual design and identify the specific patterns making it feel generic.
-3. Explain the strongest opportunities for improvement before editing.
-4. Propose a coherent visual direction suited to the product. Do not blindly follow a trend or copy a reference website.
+PRIMARY OBJECTIVE
+The website must feel intentionally designed by an experienced human designer, not generated from a generic AI website template.
 
-CREATE A DISTINCTIVE VISUAL SYSTEM
-- Establish a considered color palette, typography pairing, hierarchy, spacing, and layout principles.
-- Make typography part of the identity: use expressive scale, weight, line breaks, and alignment where appropriate.
-- Use composition intentionally: consider editorial layouts, asymmetry, image-led sections, varied alignments, and meaningful negative space.
-- Give each section a composition suited to its content rather than repeating one template.
-- Use imagery, illustration, texture, diagrams, or custom graphic elements only when they add meaning or personality.
-- Make navigation, forms, buttons, and interactive states feel like parts of the same product.
+Avoid predictable AI-generated aesthetics, repetitive layouts, and generic SaaS design patterns.
 
-AVOID DEFAULT AI AESTHETICS
-Do not automatically reach for:
-- Purple/blue gradients and glowing blobs.
-- Centered hero sections with predictable text-plus-dashboard layouts.
-- Repeated rounded cards or bento grids.
-- Glassmorphism, excessive shadows, and decorative borders.
-- Generic icon grids and stock-looking illustrations.
-- Identical section layouts repeated down the page.
+The result should have its own visual personality, strong art direction, and memorable details while remaining intuitive, accessible, responsive, and usable.
 
-These patterns are not forbidden, but each use must have a clear reason. Do not replace one set of clichés with another.
+1. AVOID GENERIC AI DESIGN PATTERNS
+Do not automatically use:
+- Purple and blue gradient backgrounds.
+- Generic gradient blobs and glowing backgrounds.
+- Excessive rounded cards and bento grids.
+- Centered hero sections with predictable layouts.
+- Identical feature cards repeated across sections.
+- Generic icon libraries for every visual element.
+- Unnecessary glassmorphism.
+- Excessive shadows and borders.
+- The same section composition repeated throughout the website.
+- Decorative elements that add no meaningful value.
 
-INTERACTION AND CRAFT
-- Add restrained, purposeful hover states, transitions, and micro-interactions.
-- Make feedback and motion useful, not distracting.
-- Check spacing, alignment, line lengths, image crops, and responsive behavior carefully.
-- Avoid visual gimmicks that reduce accessibility, performance, or clarity.
+These patterns are not completely forbidden, but must have a clear design justification.
 
-IMPLEMENTATION RULES
-- Preserve existing functionality, routes, data flows, and project conventions.
-- Do not rewrite unrelated parts of the application.
-- Reuse existing components where appropriate, but refactor them if they enforce repetitive or unsuitable layouts.
-- Use accessible semantic markup, keyboard-friendly interactions, and sufficient contrast.
-- Do not invent brand assets, testimonials, product claims, or content.
-- If a critical brand or product decision is unknown, state the assumption or ask one focused question.
+2. ESTABLISH A STRONG VISUAL IDENTITY
+Before implementing changes:
+- Evaluate the product, audience, industry, and brand personality.
+- Establish a cohesive color palette.
+- Select distinctive typography combinations.
+- Define a clear typographic hierarchy.
+- Establish a consistent spacing and layout system.
+- Define visual treatments for buttons, navigation, forms, and interactive elements.
 
-WORKFLOW
-1. Audit the current experience and list the main generic patterns.
-2. Present a concise creative direction and implementation plan.
-3. Implement the redesign in focused steps, starting with the most visible page.
-4. Review desktop, tablet, and mobile layouts.
-5. Run relevant checks and fix regressions.
-6. Summarize the design decisions, files changed, checks performed, and remaining limitations.
+Choose a design direction that makes sense for the actual product rather than blindly following current design trends.
 
-SUCCESS CRITERIA
-The result should have a recognizable visual personality, purposeful variation between sections, strong typography, coherent details, and excellent usability. It should feel designed for this product—not decorated from a template.
+3. CREATE VISUAL VARIETY
+Every section should have a purpose and appropriate composition.
+
+Experiment with:
+- Asymmetrical layouts.
+- Editorial-style compositions.
+- Typography-led sections.
+- Full-width visual sections.
+- Carefully overlapping elements.
+- Image-led storytelling.
+- Custom illustrations and visual elements.
+- Different background treatments.
+- Unexpected but intentional alignment and spacing.
+
+Avoid making every section look like a variation of the same template.
+
+4. ADD THOUGHTFUL DETAILS
+Introduce distinctive design details where appropriate:
+- Custom icons and illustrations.
+- Subtle textures and patterns.
+- Carefully designed hover states.
+- Meaningful micro-interactions.
+- Smooth but restrained animations.
+- Thoughtful transitions.
+- Custom visual indicators and typography treatments.
+
+Do not introduce decorative complexity that harms usability or performance.
+
+5. TYPOGRAPHY AND CONTENT PRESENTATION
+Treat typography as a major part of the design.
+
+Use expressive headings, intentional line breaks, appropriate font weights, varied text sizes, and carefully controlled line lengths.
+
+Avoid making every heading, paragraph, and label look identical.
+
+6. PRESERVE USABILITY
+Creative design must never compromise:
+- Navigation clarity.
+- Readability.
+- Accessibility.
+- Mobile responsiveness.
+- Loading performance.
+- Interaction consistency.
+- User expectations.
+
+The website must work exceptionally well, not just look visually impressive.
+
+7. IMPLEMENTATION PROCESS
+Do not immediately start changing code.
+
+First:
+1. Inspect the existing application and understand its purpose.
+2. Evaluate the current design and identify generic AI-generated patterns.
+3. Develop a clear creative direction.
+4. Identify the components and sections that need redesign.
+5. Establish a consistent visual system.
+6. Implement the changes without breaking existing functionality.
+7. Review the result on desktop, tablet, and mobile.
+8. Refine the details until the website feels cohesive and distinctive.
+
+IMPORTANT CREATIVE DIRECTION
+Do not redesign the website by simply changing its colors, fonts, border radius, or shadows.
+
+Rethink the visual composition itself.
+
+Make deliberate design decisions. Be creative, take calculated visual risks, and avoid safe, predictable layouts.
+
+The final result should look like a product with a recognizable design identity, not another AI-generated website.
 ```
 
 ## Usage notes
