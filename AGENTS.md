@@ -68,3 +68,7 @@ npm run preview
 ## Deployment
 
 The site is configured for GitHub Pages. Set `PUBLIC_SITE_URL` and `PUBLIC_BASE_PATH` when the repository name or domain differs from the defaults. See `docs/GITHUB_PAGES.md`.
+
+## Git conventions
+
+- Do not add `Co-Authored-By` trailers or "Generated with" footers to commit messages. Use plain, concise commit messages.
